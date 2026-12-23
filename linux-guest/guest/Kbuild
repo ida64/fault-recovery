@@ -1,0 +1,2 @@
+obj-m := rbtoy.o
+rbtoy-y := rbtoy_main.o window.o

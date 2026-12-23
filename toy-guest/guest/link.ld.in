@@ -1,0 +1,13 @@
+#include "abi.h"
+ENTRY(_start)
+SECTIONS
+{
+    . = RAM_BASE;
+    .text : { *(.text.boot) *(.text .text.*) *(.rodata .rodata.*) }
+    . = ALIGN(PAGE_SIZE);
+    __text_end = .;
+    .data : { *(.data .data.*) }
+    .bss (NOLOAD) : { *(.bss .bss.*) *(COMMON) }
+    ASSERT(. <= RAM_BASE + RAM_SIZE, "guest image does not fit in RAM")
+    /DISCARD/ : { *(.comment) *(.note*) *(.eh_frame*) }
+}
