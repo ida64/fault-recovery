@@ -175,3 +175,7 @@ to break and measure.
 - [Agamotto](https://www.usenix.org/conference/usenixsecurity20/presentation/song) (Song et
   al., USENIX Security 2020) uses lightweight VM checkpoints on Linux drivers too, but to
   speed up fuzzing, not to recover.
+
+## License
+
+[GPL-2.0-only](LICENSE), the same as the Linux kernel.
